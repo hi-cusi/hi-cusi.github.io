@@ -323,7 +323,7 @@
   <div class="result-line"><span id="resultText" aria-live="polite"></span><button id="resetBtn" type="button" hidden>검색·필터 초기화</button></div>
 
   <div class="section-head" id="latestHead"><h2>최신 룩</h2><span>#08 → #01</span></div>
-  <p class="section-note" id="latestNote">옆으로 넘겨 최신 코디를 보고, 대표 상품은 카드에서 바로 열어보세요.</p>
+  <p class="section-note" id="latestNote">옆으로 넘겨 최신 코디를 보고, 카드를 누르면 코디별 상품을 볼 수 있어요.</p>
   <div class="carousel" id="carousel" aria-label="최신 룩 슬라이드"></div>
   <div class="car-nav" id="carNav">
     <button class="car-btn" id="carPrev" aria-label="이전 룩">←</button>
@@ -603,7 +603,7 @@ function cardHTML(set, hero, eager){
         '<span class="hook" style="display:block">' + set.hook + '</span>' +
         '<span class="look-tags">' + tagsHTML(set) + '</span>' +
       '</span>' +
-    '</button>' + featuredHTML(set, hero && set.num === "08") +
+    '</button>' +
     (hero ? '<button class="hero-cta" type="button" data-open="' + set.num + '" data-track="look-open" data-look="' + set.num + '">코디별 사진 · 상품 보기 →</button>' : '');
 }
 
