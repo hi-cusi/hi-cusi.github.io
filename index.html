@@ -862,8 +862,7 @@ function openSheet(i, targetCoord){
     (multi ? " · 옆으로 넘겨보세요" : "");
   var body = document.getElementById("sheetBody");
   body.innerHTML = '<div class="detail-wrap">' +
-    '<div class="modal-featured"><h4>대표 상품 바로가기 · 2026년 12월 21일 확인가</h4>' +
-      featuredHTML(set, true) +
+    '<div class="modal-featured">' +
       '<button class="jump-items" id="jumpItemsBtn" type="button" data-track="jump-items" data-look="' +
         set.num + '">구성품 ' + set.coords[0].items.length + '개 바로 보기 ↓</button></div>' +
     '<div class="d-carousel' + (multi ? '' : ' single') + '" id="dCarousel" aria-label="코디 사진 슬라이드">' +
