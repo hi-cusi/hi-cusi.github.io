@@ -290,6 +290,9 @@
     padding:0 13px; border-radius:999px; background:var(--accent);
     color:var(--accent-ink); font-size:12.5px; font-weight:850}
   .items-head{scroll-margin-top:14px}
+  .coord-card .look-title{font-size:14px}
+  .coord-card .look-meta{padding-bottom:12px}
+  .coord-card .coord-more{display:block; margin-top:8px; color:var(--ink); font-size:12.5px; font-weight:850}
 </style>
 </head>
 <body>
@@ -319,8 +322,8 @@
   </div>
   <div class="result-line"><span id="resultText" aria-live="polite"></span><button id="resetBtn" type="button" hidden>검색·필터 초기화</button></div>
 
-  <div class="section-head"><h2>최신 룩</h2><span>#08 → #01</span></div>
-  <p class="section-note">옆으로 넘겨 최신 코디를 보고, 대표 상품은 카드에서 바로 열어보세요.</p>
+  <div class="section-head" id="latestHead"><h2>최신 룩</h2><span>#08 → #01</span></div>
+  <p class="section-note" id="latestNote">옆으로 넘겨 최신 코디를 보고, 대표 상품은 카드에서 바로 열어보세요.</p>
   <div class="carousel" id="carousel" aria-label="최신 룩 슬라이드"></div>
   <div class="car-nav" id="carNav">
     <button class="car-btn" id="carPrev" aria-label="이전 룩">←</button>
@@ -507,16 +510,16 @@ var FEATURED = {
     { store:"에이블리", name:"베니토 로리아 프리미엄 벨벳 미니 원피스", price:"41,650원", url:"https://applink.a-bly.com/1z5b8qa" },
     { store:"아이디어스", name:"리페어링 로라 블랑 마더펄 실버스터드 이어링", price:"37,750원", url:"https://www.idus.com/v2/product/cc0bcc67-5f8b-400a-b410-020b2fbaeb12" }
   ]},
-  "07": { hook:"영하 5도 출근룩 · 리뷰 2,099건 검증", cats:["outer","value","bottom"], items:[
-    { store:"에이블리", name:"모디무드 슬림핏 하프 더블 하이넥 모직 코트", price:"43,400원", url:"https://mobile.a-bly.com/goods/56613956" },
-    { store:"에이블리", name:"모디무드 TOP 모직 플리츠 스커트팬츠", price:"18,190원", url:"https://mobile.a-bly.com/goods/56643587" }
+  "07": { hook:"겨울 데이트 · 숏 핸드메이드 코트 3컬러", cats:["outer","date"], items:[
+    { store:"에이블리", name:"히니크 MADE 노엘린 하이넥 숏 핸드메이드 코트 · 3컬러", price:"쿠폰적용가 136,650원", url:"https://applink.a-bly.com/y9h7gq9" },
+    { store:"아이디어스", name:"리페어링 로맨틱 티어 담수진주 실버체인 팔찌", price:"55,000원", url:"https://www.idus.com/v2/product/01703a79-d95a-41a0-a475-52ba0af5596a" }
   ]},
-  "06": { hook:"담요 두른 듯 기모 · 2만원대 하의", cats:["outer","value","bottom"], items:[
-    { store:"에이블리", name:"다미로그 융털 기모 밴딩 스판 와이드 데님", price:"25,080원", url:"https://mobile.a-bly.com/goods/12992804" }
+  "06": { hook:"코트 + 스커트 4종 · 한파 데일리 코디", cats:["outer","value","bottom"], items:[
+    { store:"에이블리", name:"모디무드 슬림핏 하프 더블 하이넥 모직 코트 · 블랙", price:"43,400원", url:"https://mobile.a-bly.com/goods/56613956" },
+    { store:"에이블리", name:"나콩 하이웨스트 A라인 미니 레더 스커트 · 블랙", price:"16,410원", url:"https://mobile.a-bly.com/goods/1435431" }
   ]},
-  "05": { hook:"심플 포인트 · 연말 하객·모임룩", cats:["outer","date","value","bottom"], items:[
-    { store:"아이디어스", name:"리페어링 로라 블랑 마더펄 실버스터드 이어링", price:"37,750원", url:"https://www.idus.com/v2/product/cc0bcc67-5f8b-400a-b410-020b2fbaeb12" },
-    { store:"에이블리", name:"모디무드 TOP 모직 플리츠 스커트팬츠", price:"18,190원", url:"https://mobile.a-bly.com/goods/56643587" }
+  "05": { hook:"주말 나들이 · 크롭 데님자켓 코디", cats:["outer"], items:[
+    { store:"에이블리", name:"라비니엘 빅카라 크롭 데님자켓", price:"에이블리 확인", url:"https://mobile.a-bly.com/goods/77097306" },    { store:"아이디어스", name:"리페어링 미니 자수정 실버 목걸이", price:"36,000원", url:"https://www.idus.com/v2/product/0bbbdc0f-f1c2-45cf-9a89-1115af001bf8" }
   ]},
   "04": { hook:"연말 모임에 우아하게 · 베이지 롱코트", cats:["outer","date"], items:[
     { store:"에이블리", name:"어반라인 시이나 핸드메이드 롱코트 · 베이지", price:"36,650원", url:"https://mobile.a-bly.com/goods/5059761" },
@@ -579,7 +582,7 @@ function featuredHTML(set, notice){
     '</div>';
 }
 function cardHTML(set, hero, eager){
-  var saved = savedLooks.indexOf(set.num) !== -1;
+  var saved = savedCoords.indexOf(coordKey(set.no, 0)) !== -1;
   return '<button class="save-btn" type="button" data-save="' + set.num + '" data-track="save" data-look="' + set.num + '" aria-pressed="' + saved +
       '" aria-label="#' + set.num + ' 코디 ' + (saved ? '저장 해제' : '저장') + '">' +
       (saved ? '저장됨 ✓' : '저장') + '</button>' +
@@ -610,9 +613,43 @@ var dotsBox = document.getElementById("carDots");
 var lookGrid = document.getElementById("lookGrid");
 var searchInput = document.getElementById("searchInput");
 var activeFilter = "all";
-var savedLooks = [];
-try { savedLooks = JSON.parse(localStorage.getItem("cusi-saved-looks") || "[]"); } catch(e) { savedLooks = []; }
-if (!Array.isArray(savedLooks)) savedLooks = [];
+var savedCoords = [];
+try { savedCoords = JSON.parse(localStorage.getItem("cusi-saved-coords") || "[]"); } catch(e) { savedCoords = []; }
+if (!Array.isArray(savedCoords)) savedCoords = [];
+/* 이전 버전의 룩 카드 저장 기록(cusi-saved-looks)은 각 룩의 코디 0번 저장으로 옮겨 둔다 */
+try {
+  var legacySaved = JSON.parse(localStorage.getItem("cusi-saved-looks") || "[]");
+  if (Array.isArray(legacySaved)) {
+    legacySaved.forEach(function(num){
+      var legacySet = null;
+      for (var li = 0; li < SETS.length; li++) if (SETS[li].num === String(num)) { legacySet = SETS[li]; break; }
+      if (legacySet && savedCoords.indexOf(legacySet.no + "::0") === -1) savedCoords.push(legacySet.no + "::0");
+    });
+  }
+} catch(e) {}
+function coordKey(setNo, k){ return setNo + "::" + k; }
+function isCoordSaved(setNo, k){ return savedCoords.indexOf(coordKey(setNo, k)) !== -1; }
+function toggleCoordSaved(setNo, k, lookNum){
+  var key = coordKey(setNo, k);
+  var at = savedCoords.indexOf(key);
+  var saved;  if (at === -1) { savedCoords.push(key); saved = true; }
+  else { savedCoords.splice(at, 1); saved = false; }
+  try { localStorage.setItem("cusi-saved-coords", JSON.stringify(savedCoords)); } catch(e) {}
+  Array.prototype.forEach.call(document.querySelectorAll('[data-coord-save="' + key + '"]'), function(b){
+    b.setAttribute("aria-pressed", saved ? "true" : "false");
+    b.textContent = saved ? "저장됨 ✓" : "저장";
+    if (b.classList.contains("coord-save")) {
+      var look = b.getAttribute("data-look") || "";
+      var ci = Number(b.getAttribute("data-coord-index") || 0);
+      b.setAttribute("aria-label", "#" + look + " 코디 " + (ci + 1) + " " + (saved ? "저장 해제" : "저장"));
+    }
+  });
+  if (lookNum) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "cusi_click", track: "coord-save", look: lookNum, coordIndex: k, saved: saved });
+  }
+  renderLooks(false);
+}
 
 function searchableText(set){
   var parts = ["#" + set.num, set.num, set.no, set.title, set.hook, set.date];
@@ -625,14 +662,13 @@ function searchableText(set){
 }
 function matches(set){
   var q = searchInput.value.trim().toLowerCase().replace(/\s+/g, "");
-  var filterOK = activeFilter === "all" ||
-    (activeFilter === "saved" ? savedLooks.indexOf(set.num) !== -1 : set.cats.indexOf(activeFilter) !== -1);
+  var filterOK = activeFilter === "all" || set.cats.indexOf(activeFilter) !== -1;
   return filterOK && (!q || searchableText(set).indexOf(q) !== -1);
 }
 function emptyHTML(savedOnly){
   return '<div class="empty"><strong>' +
     (savedOnly ? '아직 저장한 코디가 없어요' : '찾는 코디가 없어요') + '</strong>' +
-    (savedOnly ? '카드의 저장 버튼을 누르면 여기에 모아볼 수 있어요.' : '번호나 아이템 이름을 바꿔 검색해 보세요.') + '</div>';
+    (savedOnly ? '카드나 상세 화면의 저장 버튼을 누르면 여기에 모아볼 수 있어요.' : '번호나 아이템 이름을 바꿔 검색해 보세요.') + '</div>';
 }
 var carIndex = 0;
 function slideStep(){
@@ -662,20 +698,68 @@ function bindCards(root){
   Array.prototype.forEach.call(root.querySelectorAll("[data-open]"), function(btn){
     btn.addEventListener("click", function(){ openSheetByNum(btn.getAttribute("data-open")); });
   });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-open-coord]"), function(btn){
+    btn.addEventListener("click", function(){
+      openSheetByNum(btn.getAttribute("data-open-coord"), Number(btn.getAttribute("data-coord-index")));
+    });
+  });
   Array.prototype.forEach.call(root.querySelectorAll("[data-save]"), function(btn){
     btn.addEventListener("click", function(){
       var num = btn.getAttribute("data-save");
-      var at = savedLooks.indexOf(num);
-      if (at === -1) savedLooks.push(num); else savedLooks.splice(at, 1);
-      try { localStorage.setItem("cusi-saved-looks", JSON.stringify(savedLooks)); } catch(e) {}
-      renderLooks(false);
+      for (var i = 0; i < SETS.length; i++) if (SETS[i].num === num) { toggleCoordSaved(SETS[i].no, 0, null); return; }
     });
   });
 }
+function savedCoordEntries(){
+  var out = [];
+  savedCoords.forEach(function(key){
+    var parts = String(key).split("::");
+    if (parts.length !== 2) return;
+    var set = null;
+    for (var i = 0; i < SETS.length; i++) if (SETS[i].no === parts[0]) { set = SETS[i]; break; }
+    var k = Number(parts[1]);
+    if (!set || !set.coords || !set.coords[k]) return;
+    out.push({ key:key, set:set, k:k, coord:set.coords[k] });
+  });
+  var q = searchInput.value.trim().toLowerCase().replace(/\s+/g, "");
+  if (q) {
+    out = out.filter(function(en){
+      var parts = ["#" + en.set.num, en.set.num, en.set.no, en.set.title, en.coord.label];
+      en.coord.items.concat(en.coord.acc || []).forEach(function(it){ parts.push(it.name); });
+      return parts.join(" ").toLowerCase().replace(/\s+/g, "").indexOf(q) !== -1;
+    });
+  }
+  return out;
+}
+function coordCardHTML(en){
+  var set = en.set, coord = en.coord, key = en.key;
+  var saved = savedCoords.indexOf(key) !== -1;
+  return '<button class="save-btn" type="button" data-coord-save="' + key + '" data-look="' + set.num +
+      '" data-coord-index="' + en.k + '" aria-pressed="' + (saved ? "true" : "false") +
+      '" aria-label="#' + set.num + ' ' + coord.label + ' ' + (saved ? '저장 해제' : '저장') + '">' +
+      (saved ? '저장됨 ✓' : '저장') + '</button>' +
+    '<button class="card-open" type="button" data-open-coord="' + set.num + '" data-coord-index="' + en.k +
+      '" aria-label="#' + set.num + ' ' + coord.label + ' 구성품 보기">' +
+      '<span class="ph"><img src="' + coord.img + '" alt="' + coord.label + ' (AI 코디 예시)" loading="lazy" decoding="async" /></span>' +
+      '<span class="look-meta">' +
+        '<span class="look-no">저장한 코디</span>' +
+        '<span class="look-title" style="display:block">#' + set.num + ' · ' + coord.label + '</span>' +
+        '<span class="coord-more">보기 →</span>' +
+      '</span>' +
+    '</button>';
+}
 function renderLooks(resetScroll){
-  var latest = LATEST.filter(matches);
-  var all = SETS.filter(matches);
-  carousel.innerHTML = latest.length ? "" : emptyHTML(activeFilter === "saved");
+  var savedOnly = activeFilter === "saved";
+  var latest = savedOnly ? [] : LATEST.filter(matches);
+  var all = savedOnly ? [] : SETS.filter(matches);
+  var coordEntries = savedOnly ? savedCoordEntries() : [];
+  var totalCount = all.length + coordEntries.length;
+  var latestHead = document.getElementById("latestHead");
+  if (latestHead) latestHead.style.display = savedOnly ? "none" : "";
+  var latestNote = document.getElementById("latestNote");
+  if (latestNote) latestNote.style.display = savedOnly ? "none" : "";
+  carousel.style.display = savedOnly ? "none" : "";
+  carousel.innerHTML = latest.length ? "" : (savedOnly ? "" : emptyHTML(false));
   latest.forEach(function(set, i){
     var card = document.createElement("article");
     card.className = "hero-card slide";
@@ -690,7 +774,13 @@ function renderLooks(resetScroll){
     dot.addEventListener("click", function(){ goSlide(i); });
     dotsBox.appendChild(dot);
   });
-  lookGrid.innerHTML = all.length ? "" : emptyHTML(activeFilter === "saved");
+  lookGrid.innerHTML = totalCount ? "" : emptyHTML(savedOnly);
+  coordEntries.forEach(function(en){
+    var card = document.createElement("article");
+    card.className = "look-card coord-card";
+    card.innerHTML = coordCardHTML(en);
+    lookGrid.appendChild(card);
+  });
   all.forEach(function(set){
     var card = document.createElement("article");
     card.className = "look-card";
@@ -698,9 +788,9 @@ function renderLooks(resetScroll){
     lookGrid.appendChild(card);
   });
   bindCards(carousel); bindCards(lookGrid);
-  document.getElementById("lookTotal").textContent = "코디 " + all.length + "개";
+  document.getElementById("lookTotal").textContent = "코디 " + totalCount + "개";
   var labels = { all:"전체", outer:"패딩·아우터", date:"연말 데이트룩", value:"5만원대 가성비", bottom:"하의·스커트", saved:"저장한 코디" };
-  document.getElementById("resultText").textContent = labels[activeFilter] + " · 코디 " + all.length + "개" +
+  document.getElementById("resultText").textContent = labels[activeFilter] + " · 코디 " + totalCount + "개" +
     (searchInput.value.trim() ? " · “" + searchInput.value.trim() + "” 검색 결과" : "");
   document.getElementById("resetBtn").hidden = activeFilter === "all" && !searchInput.value.trim();
   if (resetScroll) carousel.scrollLeft = 0;
@@ -759,10 +849,10 @@ function itemHTML(item, lookNum){
   '</div>';
 }
 
-function openSheetByNum(num){
-  for (var i = 0; i < SETS.length; i++) if (SETS[i].num === num) { openSheet(i); return; }
+function openSheetByNum(num, coordIndex){
+  for (var i = 0; i < SETS.length; i++) if (SETS[i].num === num) { openSheet(i, coordIndex); return; }
 }
-function openSheet(i){
+function openSheet(i, targetCoord){
   var set = SETS[i];
   var multi = set.coords.length > 1;
   lastFocus = document.activeElement;
@@ -778,9 +868,14 @@ function openSheet(i){
         set.num + '">구성품 ' + set.coords[0].items.length + '개 바로 보기 ↓</button></div>' +
     '<div class="d-carousel' + (multi ? '' : ' single') + '" id="dCarousel" aria-label="코디 사진 슬라이드">' +
       set.coords.map(function(coord, k){
+        var csaved = isCoordSaved(set.no, k);
         return '<div class="d-slide" role="group" aria-label="코디 ' + (k + 1) + '/' +
             set.coords.length + ' ' + coord.label + '">' +
           '<div class="coord-photo"><img src="' + coord.img + '" alt="' + coord.label + ' (AI 코디 예시)" loading="lazy" decoding="async" />' +
+            '<button class="save-btn coord-save" type="button" data-coord-save="' + coordKey(set.no, k) +
+              '" data-look="' + set.num + '" data-coord-index="' + k + '" aria-pressed="' + (csaved ? 'true' : 'false') +
+              '" aria-label="#' + set.num + ' 코디 ' + (k + 1) + ' ' + (csaved ? '저장 해제' : '저장') + '">' +
+              (csaved ? '저장됨 ✓' : '저장') + '</button>' +
             '<span class="ai-chip">AI 코디 예시</span></div>' +
         '</div>';
       }).join("") +
@@ -883,10 +978,22 @@ function openSheet(i){
   sheet.hidden = false;
   sheet.scrollTop = 0;
   dCarousel.scrollLeft = 0;
+  var hasTargetCoord = typeof targetCoord === "number" && !isNaN(targetCoord) &&
+    targetCoord > 0 && targetCoord < set.coords.length;
+  if (hasTargetCoord) {
+    var firstSlide = dCarousel.children[0];
+    var slideW = firstSlide ? firstSlide.offsetWidth + 14 : dCarousel.clientWidth;
+    dCarousel.scrollLeft = targetCoord * slideW;
+    renderCoord(targetCoord);
+  }
   requestAnimationFrame(function(){
     scrim.classList.add("open");
     sheet.classList.add("open");
     document.getElementById("closeBtn").focus();
+    if (hasTargetCoord) {
+      var dLabel = document.getElementById("dLabel");
+      if (dLabel) sheet.scrollTop = Math.max(0, dLabel.offsetTop - 12);
+    }
   });
   document.body.style.overflow = "hidden";
 }
@@ -923,6 +1030,16 @@ function copyCouponCode(btn){
 }
 document.getElementById("copyCouponBtn").addEventListener("click", function(){
   copyCouponCode(this);
+});
+
+/* 상세 모달·저장한 코디 카드의 코디별 저장 버튼 (coord-save) */
+document.addEventListener("click", function(e){
+  var btn = e.target && e.target.closest ? e.target.closest("[data-coord-save]") : null;
+  if (!btn) return;
+  var key = btn.getAttribute("data-coord-save") || "";
+  var parts = key.split("::");
+  if (parts.length !== 2) return;
+  toggleCoordSaved(parts[0], Number(parts[1]), btn.getAttribute("data-look") || "");
 });
 
 /* 버튼별 클릭 구분: 외부 분석 계정 없이 data 속성 + 이벤트로 분리해 둠.
