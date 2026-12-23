@@ -385,27 +385,6 @@
 
 <script>
 /* 코디 세트 구조: 첫 화면에는 대표 사진(cover) 1장만, 상세에서는 코디별 사진 + 구성품 */
-function noellin(color){
-  return { store:"에이블리", name:"히니크 MADE 노엘린 하이넥 숏 핸드메이드 코트 · " + color,
-    price:"쿠폰적용가 136,650원 · 정가 268,000원", url:"https://applink.a-bly.com/y9h7gq9" };
-}
-var modimood = { store:"에이블리", name:"모디무드 슬림핏 하프 더블 하이넥 모직 코트 · 블랙", price:"43,400원",
-  url:"https://applink.a-bly.com/17zhq8i" };
-var mustang = { store:"에이블리", name:"하이클래식 데아르 스웨이드 카라넥 하이넥 버클 스트랩 숏 무스탕 · 블랙", price:"45,530원",
-  url:"https://applink.a-bly.com/kywh0os" };
-var stocking = { store:"에이블리", name:"제이닝 슬림핏 20D 고탄력 팬티스타킹 · 검정", price:"3,900원",
-  url:"https://applink.a-bly.com/q7btgxb" };
-var skirts = [
-  { store:"에이블리", name:"글로우제이드 하이웨스트 A라인 미니 테니스 스커트 · 블랙", price:"22,900원",
-    url:"https://applink.a-bly.com/7yo6ijk" },
-  { store:"에이블리", name:"나콩 하이웨스트 A라인 미니 레더 스커트 · 블랙", price:"16,410원",
-    url:"https://applink.a-bly.com/clhxf1v" },
-  { store:"에이블리", name:"제이리즈 로에르 A라인 스커트 · 아이보리 트위드", price:"75,000원",
-    url:"https://applink.a-bly.com/jkac8ns" },
-  { store:"에이블리", name:"온유어리 빈티지 워싱 데님 미니스커트 · 흑청", price:"24,220원",
-    url:"https://applink.a-bly.com/puatnkk" }
-];
-
 /* 아이디어스 리페어링 악세사리 풀: 코디마다 분위기에 맞춰 2개씩 추천 (실제 착용 상품 아님) */
 var ACC = {
   pearlEar: { store:"아이디어스", name:"리페어링 로라 블랑 마더펄 실버스터드 이어링", price:"37,750원", badge:"귀걸이",
@@ -419,10 +398,6 @@ var ACC = {
   amethystNeck: { store:"아이디어스", name:"미니 자수정 실버 목걸이", price:"36,000원", badge:"목걸이",
     img:"images/img-1c507bafe9.svg", url:"https://www.idus.com/v2/product/0bbbdc0f-f1c2-45cf-9a89-1115af001bf8" }
 };
-
-/* 연말 모임 코디: 무드별 코디 4개, 구성품 전부 실제 에이블리 상품 */
-var pumps = { store:"에이블리", name:"바인미쇼룸 스웨이드 스틸레토 힐 펌프스 · 블랙", price:"31,800원",
-  url:"https://applink.a-bly.com/lwekx7g" };
 
 var SETS = [
   { no:"LOOK 01", id:"01n", fkey:"01n", sortKey:100, date:"2026.12.23", title:"겨울 약속룩 8가지", cover:"images/img-new01-1.svg",
@@ -492,86 +467,7 @@ var SETS = [
           { store:"에이블리", name:"UFO 미니 퀼팅 골드 체인백", price:"27,100원", url:"https://applink.a-bly.com/v86dyec" }
         ], acc:[ ACC.amethystNeck, ACC.pearlBracelet ] }
     ],
-    note:"" },
-  { no:"LOOK 08", date:"2026.12.20", title:"연말 모임 뭐 입지? 무드별 4가지 코디", cover:"images/img-ae37d92cb8.svg",
-    coords:[
-      { label:"블랙 벨벳 원피스 + 오트밀 롱코트", img:"images/img-ae37d92cb8.svg", items:[
-          { store:"에이블리", name:"베니토 로리아 프리미엄 벨벳 미니 원피스 · 블랙", price:"41,650원", url:"https://applink.a-bly.com/1z5b8qa" },
-          { store:"에이블리", name:"워너비뮤즈 오버핏 울 핸드메이드 더블 롱 코트 · 오트밀", price:"74,320원", url:"https://applink.a-bly.com/jctja7o" },
-          { store:"에이블리", name:"비홀리 다이아 퀼팅 골드체인 미니 크로스백 · 블랙", price:"40,720원", url:"https://applink.a-bly.com/8uusi3u" },
-          pumps
-        ], acc:[ ACC.pearlEar, ACC.spinelNeck ] },
-      { label:"차콜 트위드 자켓 + 블랙 미니 스커트", img:"images/img-31f6159197.svg", items:[
-          { store:"에이블리", name:"온유어리 트위드 노카라 라운드 금장 크롭 자켓 · 차콜", price:"38,610원", url:"https://applink.a-bly.com/13npu27" },
-          { store:"에이블리", name:"온유어리 반목 캡소매 울니트 · 차콜", price:"18,380원", url:"https://applink.a-bly.com/vf0pcbv" },
-          { store:"에이블리", name:"온유어리 모직 A라인 플리츠 미니 스커트 · 블랙", price:"19,410원", url:"https://applink.a-bly.com/qub5brd" },
-          pumps
-        ], acc:[ ACC.pearlEar, ACC.pearlBracelet ] },
-      { label:"오프숄더 니트 + 실버 새틴 롱스커트", img:"images/img-f2500d441d.svg", items:[
-          { store:"에이블리", name:"라비니엘 오프숄더 폴드넥 골지 니트 · 블루그레이", price:"20,900원", url:"https://applink.a-bly.com/4cagg10" },
-          { store:"에이블리", name:"루미트 실버 자카드 플라워 새틴 롱스커트", price:"39,890원", url:"https://applink.a-bly.com/jlpyfcj" },
-          { store:"에이블리", name:"루미트 슬림 스퀘어토 미들 앵클부츠 · 블랙", price:"62,240원", url:"https://applink.a-bly.com/3gxjg21" }
-        ], acc:[ ACC.topazEar, ACC.spinelNeck ] },
-      { label:"카멜 롱코트 + 블랙 와이드 슬랙스", img:"images/img-13b566ef5a.svg", items:[
-          { store:"에이블리", name:"ORENA 울터치 롱코트 루즈핏 타이벨트 · 카멜", price:"61,260원", url:"https://applink.a-bly.com/h38rnd3" },
-          { store:"에이블리", name:"디슈아 울 스카프 타이 터틀 니트 · 아이보리", price:"27,970원", url:"https://applink.a-bly.com/bg61bt7" },
-          { store:"에이블리", name:"에잇세컨즈 기모 트윌 와이드 슬랙스 · 블랙", price:"25,420원", url:"https://applink.a-bly.com/161sux2" },
-          pumps
-        ], acc:[ ACC.amethystNeck, ACC.pearlBracelet ] }
-    ],
-    note:"" },
-  { no:"LOOK 07", date:"2026.12.19", title:"겨울 데이트 숏코트 3컬러 코디", cover:"images/img-4e5f091ba8.svg",
-    coords:[
-      { label:"모카 코디 1", img:"images/img-4e5f091ba8.svg", items:[ noellin("모카") ],
-        acc:[ ACC.pearlBracelet, ACC.pearlEar ] },
-      { label:"모카 코디 2", img:"images/img-c5112b7172.svg", items:[ noellin("모카") ],
-        acc:[ ACC.amethystNeck, ACC.pearlEar ] },
-      { label:"그레이 코디", img:"images/img-076e1da181.svg", items:[ noellin("그레이") ],
-        acc:[ ACC.topazEar, ACC.spinelNeck ] },
-      { label:"차콜 코디", img:"images/img-6ab17a1b34.svg", items:[ noellin("차콜") ],
-        acc:[ ACC.spinelNeck, ACC.amethystNeck ] }
-    ],
-    note:"하의·스타킹·부츠·가방은 코디 예시라 상품 카드에 넣지 않았어요." },
-  { no:"LOOK 06", date:"2026.12.20", title:"한파에도 스커트 포기 못 하는 코디", cover:"images/img-fc888b1290.svg",
-    coords:[
-      { label:"테니스 스커트 코디", img:"images/img-fc888b1290.svg", items:[ modimood, skirts[0], stocking ],
-        acc:[ ACC.pearlEar, ACC.pearlBracelet ] },
-      { label:"레더 스커트 코디", img:"images/img-e674545041.svg", items:[ modimood, skirts[1], stocking ],
-        acc:[ ACC.spinelNeck, ACC.topazEar ] },
-      { label:"트위드 스커트 코디", img:"images/img-5e99c6e641.svg", items:[ modimood, skirts[2], stocking ],
-        acc:[ ACC.pearlEar, ACC.amethystNeck ] },
-      { label:"데님 스커트 코디", img:"images/img-6a8e75e79c.svg", items:[ modimood, skirts[3], stocking ],
-        acc:[ ACC.amethystNeck, ACC.pearlBracelet ] }
-    ],
-    note:"" },
-  { no:"LOOK 01", date:"2026.12.17", title:"눈 오는 날 포근한 후드 무스탕 코디", cover:"images/img-60734cf541.svg",
-    coords:[ { label:"후드 무스탕 코디", img:"images/img-60734cf541.svg", items:[
-      { store:"에이블리", name:"렐시 뽀글이 후드 무스탕 · 크림아이보리/블랙", price:"73,780원", url:"https://applink.a-bly.com/7u5698t" }
-    ], acc:[ ACC.pearlEar, ACC.pearlBracelet ] } ] },
-  { no:"LOOK 02", date:"2026.12.16", title:"한파 출근길 가벼운 숏패딩 코디", cover:"images/img-bf28712fbc.svg",
-    coords:[ { label:"카키 숏 패딩 코디", img:"images/img-bf28712fbc.svg", items:[
-      { store:"에이블리", name:"양털 숏 패딩 야상 점퍼 · 카키", price:"41,570원", stock:"품절임박", url:"https://applink.a-bly.com/2b8tat6" }
-    ], acc:[ ACC.spinelNeck, ACC.pearlEar ] } ] },
-  { no:"LOOK 03", date:"2026.12.16", title:"밤 데이트 시크한 블랙 무스탕 코디", cover:"images/img-26aee4524c.svg",
-    coords:[
-      { label:"블랙 와이드 팬츠 코디", img:"images/img-26aee4524c.svg", items:[ mustang ],
-        acc:[ ACC.topazEar, ACC.spinelNeck ] },
-      { label:"데님 와이드 팬츠 코디", img:"images/img-f3a96116d5.svg", items:[ mustang ],
-        acc:[ ACC.amethystNeck, ACC.pearlEar ] },
-      { label:"미니 스커트 · 롱부츠 코디", img:"images/img-b9cca6a9b8.svg", items:[ mustang ],
-        acc:[ ACC.spinelNeck, ACC.topazEar ] },
-      { label:"차콜 슬랙스 코디", img:"images/img-fc33bc8a75.svg", items:[ mustang ],
-        acc:[ ACC.pearlEar, ACC.pearlBracelet ] }
-    ],
-    note:"코디 사진은 실제 상품의 하이넥 퍼 카라·버클 스트랩·소매 퍼 커프스 스타일을 반영했어요. 하의·신발·가방은 코디 예시라 상품 카드에 넣지 않았어요." },
-  { no:"LOOK 04", date:"2026.12.16", title:"연말 모임 우아한 베이지 롱코트 코디", cover:"images/img-88b00b08fb.svg",
-    coords:[ { label:"베이지 롱코트 코디", img:"images/img-88b00b08fb.svg", items:[
-      { store:"에이블리", name:"어반라인 시이나 핸드메이드 롱코트 · 베이지", price:"36,650원", url:"https://applink.a-bly.com/lhd7kjt" }
-    ], acc:[ ACC.pearlBracelet, ACC.pearlEar ] } ] },
-  { no:"LOOK 05", date:"2026.12.16", title:"주말 나들이 가벼운 데님자켓 코디", cover:"images/img-1a03f7b6b4.svg",
-    coords:[ { label:"데님자켓 코디", img:"images/img-1a03f7b6b4.svg", items:[
-      { store:"에이블리", name:"라비니엘 빅카라 크롭 데님자켓", url:"https://applink.a-bly.com/qzzqz7n" }
-    ], acc:[ ACC.amethystNeck, ACC.pearlBracelet ] } ] }
+    note:"" }
 ];
 
 /* 카드 훅·카테고리·대표 상품 직결 링크 (2026-12-21 확인가) */
@@ -583,36 +479,6 @@ var FEATURED = {
   "09": { hook:"연말 약속 · 코트 4가지 무드", cats:["outer","date"], items:[
     { store:"에이블리", name:"나나퀸 울70 핸드메이드 더블 롱코트 · 아이보리", price:"95,000원", url:"https://applink.a-bly.com/su8xnnr" },
     { store:"에이블리", name:"핫핑 테일러드 더블 오버핏 울 롱코트 · 블랙", price:"54,460원", url:"https://applink.a-bly.com/lszne1f" }
-  ]},
-  "08": { hook:"160cm 체형커버 · 연말 모임 룩", cats:["outer","date","value","bottom"], items:[
-    { store:"에이블리", name:"베니토 로리아 프리미엄 벨벳 미니 원피스", price:"41,650원", url:"https://applink.a-bly.com/1z5b8qa" },
-    { store:"아이디어스", name:"리페어링 로라 블랑 마더펄 실버스터드 이어링", price:"37,750원", url:"https://www.idus.com/v2/product/cc0bcc67-5f8b-400a-b410-020b2fbaeb12" }
-  ]},
-  "07": { hook:"겨울 데이트 · 숏 핸드메이드 코트 3컬러", cats:["outer","date"], items:[
-    { store:"에이블리", name:"히니크 MADE 노엘린 하이넥 숏 핸드메이드 코트 · 3컬러", price:"쿠폰적용가 136,650원", url:"https://applink.a-bly.com/y9h7gq9" },
-    { store:"아이디어스", name:"리페어링 로맨틱 티어 담수진주 실버체인 팔찌", price:"55,000원", url:"https://www.idus.com/v2/product/01703a79-d95a-41a0-a475-52ba0af5596a" }
-  ]},
-  "06": { hook:"코트 + 스커트 4종 · 한파 데일리 코디", cats:["outer","value","bottom"], items:[
-    { store:"에이블리", name:"모디무드 슬림핏 하프 더블 하이넥 모직 코트 · 블랙", price:"43,400원", url:"https://applink.a-bly.com/17zhq8i" },
-    { store:"에이블리", name:"나콩 하이웨스트 A라인 미니 레더 스커트 · 블랙", price:"16,410원", url:"https://applink.a-bly.com/clhxf1v" }
-  ]},
-  "05": { hook:"주말 나들이 · 크롭 데님자켓 코디", cats:["outer"], items:[
-    { store:"에이블리", name:"라비니엘 빅카라 크롭 데님자켓", price:"39,870원", url:"https://applink.a-bly.com/qzzqz7n" },    { store:"아이디어스", name:"리페어링 미니 자수정 실버 목걸이", price:"36,000원", url:"https://www.idus.com/v2/product/0bbbdc0f-f1c2-45cf-9a89-1115af001bf8" }
-  ]},
-  "04": { hook:"연말 모임에 우아하게 · 베이지 롱코트", cats:["outer","date"], items:[
-    { store:"에이블리", name:"어반라인 시이나 핸드메이드 롱코트 · 베이지", price:"36,650원", url:"https://applink.a-bly.com/lhd7kjt" },
-    { store:"아이디어스", name:"리페어링 로맨틱 티어 담수진주 실버체인 팔찌", price:"55,000원", url:"https://www.idus.com/v2/product/01703a79-d95a-41a0-a475-52ba0af5596a" }
-  ]},
-  "03": { hook:"밤 데이트 시크하게 · 블랙 무스탕", cats:["outer","date","value"], items:[
-    { store:"에이블리", name:"하이클래식 데아르 스웨이드 하이넥 숏 무스탕 · 블랙", price:"45,530원", url:"https://applink.a-bly.com/kywh0os" }
-  ]},
-  "02": { hook:"한파 출근길 가볍게 · 카키 숏패딩", cats:["outer"], items:[
-    { store:"에이블리", name:"양털 숏 패딩 야상 점퍼 · 카키", price:"41,570원", stock:"품절임박", url:"https://applink.a-bly.com/2b8tat6" },
-    { store:"아이디어스", name:"리페어링 스피넬 워터드롭 미니 실버 목걸이", price:"82,000원", url:"https://www.idus.com/v2/product/37ece982-a428-4b76-9429-6ab04fe52fcd" }
-  ]},
-  "01": { hook:"눈 오는 날 포근하게 · 후드 무스탕", cats:["outer","value"], items:[
-    { store:"에이블리", name:"렐시 뽀글이 후드 무스탕 · 크림아이보리/블랙", price:"73,780원", url:"https://applink.a-bly.com/7u5698t" },
-    { store:"아이디어스", name:"리페어링 로라 블랑 마더펄 실버스터드 이어링", price:"37,750원", url:"https://www.idus.com/v2/product/cc0bcc67-5f8b-400a-b410-020b2fbaeb12" }
   ]}
 };
 SETS.forEach(function(set){
