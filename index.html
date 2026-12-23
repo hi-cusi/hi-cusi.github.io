@@ -283,8 +283,10 @@
   .jump-items{display:flex; align-items:center; justify-content:center;
     width:100%; min-height:44px; margin-top:10px; border-radius:999px;
     border:1px solid var(--ink); font-size:13.5px; font-weight:850}
-  .modal-coupon{display:flex; align-items:center; gap:8px; margin:0 2px 12px;
+  .modal-coupon{position:sticky; top:8px; z-index:6;
+    display:flex; align-items:center; gap:8px; margin:0 2px 12px;
     padding:10px 12px; border-radius:13px; background:var(--chip);
+    box-shadow:0 6px 18px rgba(0,0,0,.16);
     font-size:12.5px; font-weight:750}
   .modal-coupon strong{letter-spacing:.03em}
   .modal-coupon .coupon-copy{margin-left:auto; flex:none; min-height:36px;
@@ -955,6 +957,10 @@ function openSheet(i, targetCoord){
         '</div>'
       : '') +
     '<div class="coord-label" id="dLabel"></div>' +
+    '<div class="items-head" id="itemsHead"></div>' +
+    '<div class="modal-coupon"><span>에이블리 쿠폰 코드 <strong>Cusi</strong></span>' +
+      '<button class="coupon-copy" type="button" data-track="coupon-copy" data-store="에이블리" data-look="' +
+        set.num + '">Cusi 코드 복사</button></div>' +
     '<div id="dItems"></div>' +
     '<p class="sheet-note">' + ((set.note ? set.note + ' ' : '') +
       '에이블리 상품은 판매자 사진 없이 상품명·가격·링크만 담은 텍스트 카드로 안내해요. 가격은 2026년 12월 21일 확인 기준이에요. 에이블리 상품은 에이블리 상품 페이지의 쿠폰적용가를, 아이디어스 상품은 아이디어스 상품 페이지의 가격을 확인해 주세요.') + '</p>' +
@@ -974,12 +980,10 @@ function openSheet(i, targetCoord){
         (coord.acc ? ' · 악세사리 ' + coord.acc.length + '개' : '') + '</span>';
     var jumpBtn = document.getElementById("jumpItemsBtn");
     if (jumpBtn) jumpBtn.textContent = '구성품 ' + coord.items.length + '개 바로 보기 ↓';
+    document.getElementById("itemsHead").innerHTML =
+      '<span class="t">코디 구성품</span>' +
+      '<span class="c">에이블리 · ' + coord.items.length + '개</span>';
     document.getElementById("dItems").innerHTML =
-      '<div class="items-head" id="itemsHead"><span class="t">코디 구성품</span>' +
-        '<span class="c">에이블리 · ' + coord.items.length + '개</span></div>' +
-      '<div class="modal-coupon"><span>에이블리 쿠폰 코드 <strong>Cusi</strong></span>' +
-        '<button class="coupon-copy" type="button" data-track="coupon-copy" data-store="에이블리" data-look="' +
-          set.num + '">Cusi 코드 복사</button></div>' +
       '<div class="product-grid' +
         (coord.items.length === 1 ? ' single' : (coord.items.length >= 3 ? ' cols3' : '')) + '">' +
         coord.items.map(function(it){ return itemHTML(it, set.num); }).join("") +
@@ -991,8 +995,6 @@ function openSheet(i, targetCoord){
             coord.acc.map(function(it){ return itemHTML(it, set.num); }).join("") +
           '</div>'
         : '');
-    var copyBtn = document.querySelector("#dItems .coupon-copy");
-    if (copyBtn) copyBtn.addEventListener("click", function(){ copyCouponCode(copyBtn); });
     if (multi) {
       Array.prototype.forEach.call(document.getElementById("dDots").children, function(d, j){
         d.classList.toggle("on", j === k);
@@ -1029,6 +1031,8 @@ function openSheet(i, targetCoord){
       d.addEventListener("click", function(){ goCoord(k); });
     });
   }
+  var copyBtn = document.querySelector(".modal-coupon .coupon-copy");
+  if (copyBtn) copyBtn.addEventListener("click", function(){ copyCouponCode(copyBtn); });
   document.getElementById("jumpItemsBtn").addEventListener("click", function(){
     var target = document.getElementById("itemsHead");
     if (!target) return;
